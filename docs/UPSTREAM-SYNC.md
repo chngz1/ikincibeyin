@@ -9,6 +9,9 @@ selected to inspect the current candidate. Clear it to publish a clean
 fast-forward to `upstream-sync`. The job summary records the three inspected
 SHAs and reports a dry run, publication, no-op, or blocked attempt.
 
+The scheduled job checks and advances the candidate daily at 02:17 UTC
+(06:17 in Baku). Use manual dispatch if GitHub delays or disables the schedule.
+
 Before promotion, compare `main...upstream-sync` and review the source diff,
 especially installers, updater code, and hooks. Open an owner-reviewed PR and
 use **Create a merge commit** so upstream commits remain in `main` ancestry.
