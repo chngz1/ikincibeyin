@@ -1,6 +1,8 @@
 name: Upstream sync
 
 on:
+  schedule:
+    - cron: '17 2 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,7 +18,9 @@ concurrency:
 
 jobs:
   inspect:
-    if: github.repository_id == '1485962441' && github.ref == 'refs/heads/main' && inputs.dry_run
+    if: >-
+      github.repository_id == '1485962441' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && inputs.dry_run
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -40,7 +44,9 @@ jobs:
           fi
 
   publish:
-    if: github.repository_id == '1485962441' && github.ref == 'refs/heads/main' && !inputs.dry_run
+    if: >-
+      github.repository_id == '1485962441' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
